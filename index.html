@@ -7,9 +7,11 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#0a0b0e">
+<meta name="apple-mobile-web-app-title" content="SafeSpender">
+<meta name="application-name" content="SafeSpender">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
-<title>Tracker</title>
+<title>SafeSpender</title>
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="icon" href="icon.png">
 <style>
@@ -27,7 +29,7 @@
 <body>
 <div class="load" id="load"><div class="ring"></div><div id="msg">Loading…</div></div>
 <script>
-/* Shows your tracker without Google's "created by an Apps Script user" bar.
+/* SafeSpender shows your tracker without Google's "created by an Apps Script user" bar.
    The page holds no data and no keys: your private key stays in your own link (?k=...),
    and is passed straight to Google. Keys starting with "lift-" open the lift tracker. */
 (function () {
@@ -38,8 +40,8 @@
   var q = location.search || '';
   var k = (q.match(/[?&]k=([^&]+)/) || [])[1] || '';
   if (!k) { document.getElementById('msg').textContent = 'Open this page from your own tracker link.'; document.querySelector('.ring').style.display = 'none'; return; }
-  var isLift = /^lift-/.test(decodeURIComponent(k));
-  document.title = isLift ? 'Lifts' : 'Money';
+  var isLift = /^lift-/.test(decodeURIComponent(k));   // a lift key always opens the lift tracker, a money key the money tracker
+  document.title = 'SafeSpender';
   var f = document.createElement('iframe');
   f.src = (isLift ? APPS.lift : APPS.money) + q;
   f.allow = 'clipboard-write';
