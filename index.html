@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0a0b0e">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Tracker</title>
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" href="icon.png">
+<style>
+  html,body{margin:0;height:100%;background:#0a0b0e;overflow:hidden}
+  iframe{position:fixed;inset:0;width:100%;height:100%;border:0;background:#0a0b0e;opacity:0;transition:opacity .35s ease}
+  iframe.on{opacity:1}
+  .load{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px;color:#8b93a1;
+    font:600 14px -apple-system,system-ui,sans-serif;transition:opacity .3s}
+  .load.off{opacity:0;pointer-events:none}
+  .ring{width:34px;height:34px;border-radius:50%;border:3px solid #252933;border-top-color:#4d8dff;animation:s 0.9s linear infinite}
+  @keyframes s{to{transform:rotate(360deg)}}
+  .err{display:none;max-width:300px;text-align:center;line-height:1.5}
+</style>
+</head>
+<body>
+<div class="load" id="load"><div class="ring"></div><div id="msg">Loading…</div></div>
+<script>
+/* Shows your tracker without Google's "created by an Apps Script user" bar.
+   The page holds no data and no keys: your private key stays in your own link (?k=...),
+   and is passed straight to Google. Keys starting with "lift-" open the lift tracker. */
+(function () {
+  var APPS = {
+    money: 'https://script.google.com/macros/s/AKfycbzOL1LRsyndhsQMDwYndnxk9il6wwRr-jCKokNOL1Ht0KFjNIHzjVk3r1uyaX1O3moIPQ/exec',
+    lift:  'https://script.google.com/macros/s/AKfycbw_BfFWd8rjEMeUTbw1MG0At06SNGsFV5yNE3eZfKDOy6zM1mkIqnPabSpT8_1r9pYM/exec'
+  };
+  var q = location.search || '';
+  var k = (q.match(/[?&]k=([^&]+)/) || [])[1] || '';
+  if (!k) { document.getElementById('msg').textContent = 'Open this page from your own tracker link.'; document.querySelector('.ring').style.display = 'none'; return; }
+  var isLift = /^lift-/.test(decodeURIComponent(k));
+  document.title = isLift ? 'Lifts' : 'Money';
+  var f = document.createElement('iframe');
+  f.src = (isLift ? APPS.lift : APPS.money) + q;
+  f.allow = 'clipboard-write';
+  f.onload = function () { f.classList.add('on'); document.getElementById('load').classList.add('off'); };
+  document.body.appendChild(f);
+  setTimeout(function () { if (!f.classList.contains('on')) document.getElementById('msg').textContent = 'Still loading… check your connection.'; }, 12000);
+})();
+</script>
+</body>
+</html>
