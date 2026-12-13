@@ -43,6 +43,7 @@
   var f = document.createElement('iframe');
   f.src = (isLift ? APPS.lift : APPS.money) + q;
   f.allow = 'clipboard-write';
+  f.setAttribute('credentialless', '');   // load without Google sign-in cookies: avoids Google's multi-account error; the tracker doesn't need a sign-in
   f.onload = function () { f.classList.add('on'); document.getElementById('load').classList.add('off'); };
   document.body.appendChild(f);
   setTimeout(function () { if (!f.classList.contains('on')) document.getElementById('msg').textContent = 'Still loading… check your connection.'; }, 12000);
